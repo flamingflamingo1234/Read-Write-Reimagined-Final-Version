@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Read&Write Reimagined",
+  "version": "1.2.23",
+  "description": "A focused reading, writing, and study companion with local accessibility tools.",
+  "action": {
+    "default_title": "Open Read&Write tools",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "background": {
+    "service_worker": "scripts/service-worker.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "debugger"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://en.wiktionary.org/*",
+    "https://docs.google.com/document/*"
+  ],
+  "minimum_chrome_version": "111",
+  "version_name": "1.2.23 Final Version",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/document/*"
+      ],
+      "js": [
+        "scripts/docs-canvas-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://docs.google.com/document/*"
+      ],
+      "js": [
+        "scripts/feature-config.js",
+        "dashboard/writing-tools.js",
+        "scripts/dictionary-provider.js",
+        "scripts/floating-tools.js",
+        "scripts/content-script.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ]
+}

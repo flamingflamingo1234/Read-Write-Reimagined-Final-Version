@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #292632;
+  background: #fffefa;
+}
+* { box-sizing: border-box; }
+body { width: 350px; margin: 0; }
+button { font: inherit; }
+.popup { padding: 21px 20px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
+  background: #f0ecfa; color: #51436f; font-size: 15px; font-weight: 750; letter-spacing: -.08em;
+}
+.eyebrow { margin: 0 0 3px; color: #756e80; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+h1 { margin: 0; font-size: 19px; letter-spacing: -.04em; }
+.intro { margin: 17px 0 12px; color: #716b78; font-size: 12px; }
+.toolbar-card { display: flex; align-items: center; gap: 11px; margin: 16px 0 12px; padding: 13px; border: 1px solid #e8e2f2; border-radius: 12px; background: #f5f1fb; }
+.toolbar-symbol { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: #e8e0f5; color: #51436f; font-size: 13px; font-weight: 800; letter-spacing: -.08em; }
+.toolbar-copy strong, .toolbar-copy span { display: block; }
+.toolbar-copy strong { color: #342d40; font-size: 12px; }
+.toolbar-copy span { margin-top: 4px; color: #77717e; font-size: 10px; }
+.status { min-height: 16px; margin: 9px 2px 7px; color: #51436f; font-size: 11px; }
+.dashboard-button {
+  width: 100%; padding: 11px 14px; border: 0; border-radius: 11px; background: #51436f;
+  color: white; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.dashboard-button:hover { background: #403457; }
+.secondary-button { width: 100%; padding: 10px 14px; border: 1px solid #e4ddec; border-radius: 11px; color: #51436f; background: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+.secondary-button:hover { background: #f8f5fd; }
+.dashboard-button:focus-visible, .secondary-button:focus-visible { outline: 3px solid #76619e; outline-offset: 2px; }
+.privacy-note { margin: 11px 0 0; color: #817b86; font-size: 10px; text-align: center; }

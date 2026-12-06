@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf9ff">
+    <title>Read&Write Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" data-page="home" aria-label="Read and Write home">
+          <span class="brand-mark" aria-hidden="true">rw</span>
+          <span>Read<span class="brand-amp">&</span>Write</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="home">Home</button>
+          <button class="nav-link" data-page="reading">Reading</button>
+          <button class="nav-link" data-page="writing">Writing</button>
+          <button class="nav-link" data-page="studying">Studying</button>
+          <button class="nav-link" data-page="saved-words">Saved Words</button>
+          <button class="nav-link" data-page="settings">Settings</button>
+        </nav>
+        <span class="local-label"><span class="status-dot"></span>Saved on this device</span>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="page active" id="page-home" aria-labelledby="home-title">
+          <div class="welcome">
+            <div>
+              <p class="eyebrow">YOUR SPACE TO LEARN</p>
+              <h1 id="home-title">A little more clarity,<br>one page at a time.</h1>
+              <p class="lead">Reading, writing, and study tools that help you work at your own pace.</p>
+            </div>
+            <div class="welcome-note"><span class="note-label">YOUR TOOLS LIVE ON THE PAGE</span><strong>Use the floating launcher for Read Aloud, Voice to Text, Typing Notes, and Vocabulary Search<span data-ai-only hidden>, plus AI Assistant in a reviewed adult-test build</span>. This dashboard keeps settings and secondary study tools.</strong></div>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Find a tool</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="tool-search" type="search" placeholder="Find a tool, like “summarize”">
+            <kbd>/</kbd>
+          </label>
+          <p id="search-empty" class="empty-message" hidden>No tools match that search.</p>
+          <div class="feature-grid" id="feature-grid">
+            <button class="feature-card lavender" data-page="reading">
+              <span class="card-kicker">01 / READING</span><span class="card-title">Make space for understanding</span>
+              <span class="card-copy">Work with passages and save a longer reading reflection.</span><span class="card-link">Explore reading <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="feature-card peach" data-page="writing">
+              <span class="card-kicker">02 / WRITING</span><span class="card-title">Work through the words</span>
+              <span class="card-copy">Try dictation, limited local suggestions, and a writing check.</span><span class="card-link">Explore writing <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="feature-card sage" data-page="studying">
+              <span class="card-kicker">03 / STUDYING</span><span class="card-title">Turn reading into learning</span>
+              <span class="card-copy">Use your passage to form a question and write an answer.</span><span class="card-link">Explore studying <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="feature-card cream" data-page="saved-words">
+              <span class="card-kicker">04 / YOUR COLLECTION</span><span class="card-title">Keep the words that stay with you</span>
+              <span class="card-copy">Review vocabulary you have collected from the web.</span><span class="card-link">View saved words <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+          <section class="lower-grid">
+            <article class="panel assistant-panel">
+              <div class="panel-heading"><div><p class="eyebrow">QUICK ASSISTANT</p><h2>What are you working on?</h2></div><span class="panel-mark" aria-hidden="true">rw</span></div>
+              <p class="muted">Bring in text from your current webpage, or start with a blank space.</p>
+              <div class="quick-actions">
+                <button class="secondary-button" data-page="reading">Open passage notes</button>
+                <button class="secondary-button" data-page="writing">Open writing tools</button>
+              </div>
+              <p class="fine-print">No AI service is connected. Text suggestions run locally; speech recognition follows your browser’s privacy behavior.</p>
+            </article>
+            <article class="panel activity-panel">
+              <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your latest steps</h2></div></div>
+              <div id="activity-list" class="activity-list"><p class="muted">Your saved notes and study activity will appear here.</p></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="page" id="page-reading" aria-labelledby="reading-title">
+          <div class="page-heading"><p class="eyebrow">READING</p><h1 id="reading-title">Read with room to think.</h1><p class="lead">Use text from your open webpage or bring in a passage to work with.</p></div>
+          <article class="panel workspace-panel">
+            <div class="panel-heading"><div><h2>Your passage</h2><p id="source-title" class="muted">Text stays in this browser.</p></div></div>
+            <p class="muted">Read Aloud and quick Typing Notes are now in the floating toolbar on your webpage. This space is for longer passage reflections.</p>
+            <textarea id="passage-text" class="large-textarea" placeholder="Paste a passage here for a longer reading reflection." aria-label="Passage text"></textarea>
+            <div class="reading-controls" aria-label="Legacy read aloud controls" hidden inert>
+              <span class="feature-status">Read Aloud · Beta</span>
+              <button id="read-current" class="primary-button" type="button">Read this passage</button>
+              <button id="pause-reading" class="secondary-button" type="button">Pause</button>
+              <button id="resume-reading" class="secondary-button" type="button">Resume</button>
+              <button id="restart-reading" class="secondary-button" type="button">Restart</button>
+              <button id="stop-reading" class="text-button" type="button">Stop</button>
+              <button id="read-source" class="text-button" type="button">Read selected text or source page</button>
+            </div>
+            <p id="reading-audio-status" class="inline-status" role="status" aria-live="polite"></p>
+            <div class="form-row"><label for="passage-notes">My notes</label><span class="muted">Your own explanation, in your own words</span></div>
+            <textarea id="passage-notes" class="notes-textarea" placeholder="What stands out? What would you explain to a friend?" aria-label="My notes"></textarea>
+            <div class="action-row"><span id="reading-status" class="inline-status" role="status" aria-live="polite"></span><button id="save-notes" class="primary-button">Save notes</button></div>
+          </article>
+          <p class="fine-print page-footnote">Passage notes are stored locally in Chrome. The extension does not generate an AI explanation.</p>
+        </section>
+
+        <section class="page" id="page-writing" aria-labelledby="writing-title">
+          <div class="page-heading"><p class="eyebrow">WRITING</p><h1 id="writing-title">Find a clearer way through.</h1><p class="lead">Local suggestions are limited. Speech recognition may use your browser’s speech service; review every change.</p></div>
+          <article class="panel workspace-panel">
+            <div class="panel-heading"><div><h2>Text workspace</h2><p class="muted">Use a passage sent from a webpage or paste your own text.</p></div></div>
+            <label class="field-label" for="writing-input">Your text</label>
+            <textarea id="writing-input" class="large-textarea" placeholder="Paste or type text here…" aria-label="Your writing" spellcheck="true"></textarea>
+            <p class="muted">For Voice to Text, open the floating launcher on your webpage. Local writing checks and predictions remain here.</p>
+            <section class="tool-section" aria-labelledby="speech-title" hidden inert>
+              <div class="tool-section-heading"><div><h3 id="speech-title">Talk & Type</h3><p class="muted">Dictate into your writing at the cursor.</p></div><span class="feature-status">Beta</span></div>
+              <div class="button-row">
+                <button id="speech-start" class="secondary-button" type="button">Start dictation</button>
+                <button id="speech-pause" class="secondary-button" type="button" disabled>Pause</button>
+                <button id="speech-resume" class="secondary-button" type="button" disabled>Resume</button>
+                <button id="speech-stop" class="text-button" type="button" disabled>Stop</button>
+              </div>
+              <p id="speech-status" class="inline-status" role="status" aria-live="polite">Speech recognition needs browser support and microphone permission.</p>
+              <p class="fine-print">No audio is saved by this extension. Speech recognition may be processed by your browser’s speech service.</p>
+            </section>
+
+            <section class="tool-section" aria-labelledby="prediction-title">
+              <div class="tool-section-heading"><div><h3 id="prediction-title">Word Prediction</h3><p class="muted">Short local suggestions based on the current word or phrase.</p></div>
+                <button id="prediction-toggle" class="toggle-button" type="button" aria-pressed="true">Turn off</button>
+              </div>
+              <div id="prediction-list" class="suggestion-list" role="group" aria-label="Word suggestions" hidden></div>
+              <p id="prediction-status" class="inline-status" role="status" aria-live="polite"></p>
+              <p class="fine-print">Suggestions use a small on-device word list. Use Alt+1, Alt+2, or Alt+3 to insert a visible suggestion.</p>
+            </section>
+
+            <div class="button-row">
+              <button id="simplify-text" class="secondary-button" type="button">Simplify text · Beta</button>
+              <button id="summarize-text" class="secondary-button" type="button">Key sentences · Beta</button>
+              <button id="check-it" class="secondary-button" type="button">Check It · Beta</button>
+              <button id="copy-output" class="text-button" type="button">Copy result</button>
+              <button id="compare-original" class="text-button" type="button" hidden>Compare with original</button>
+            </div>
+            <div id="original-comparison" class="comparison-block" hidden>
+              <h3>Original passage</h3><div id="original-output" class="writing-output"></div>
+            </div>
+            <div id="key-sentence-preview" class="key-sentence-preview" hidden aria-label="Passage with selected key sentences highlighted"></div>
+            <div class="output-block"><div class="output-heading"><h3>Result</h3><span id="output-type" class="result-label">No changes yet</span></div><div id="writing-output" class="writing-output" aria-live="polite">Your result will appear here.</div></div>
+            <section id="check-panel" class="tool-section" aria-labelledby="check-title" hidden>
+              <div class="tool-section-heading"><div><h3 id="check-title">Check It results</h3><p class="muted">Review each suggestion before changing your writing.</p></div><span class="feature-status">Beta</span></div>
+              <div id="check-preview" class="check-preview" aria-label="Writing with detected issues highlighted"></div>
+              <div id="check-results" class="check-results"></div>
+              <p id="check-status" class="inline-status" role="status" aria-live="polite"></p>
+              <p class="fine-print">This local checker catches a limited set of common issues. Browser spellcheck may flag additional words, but its suggestions are separate.</p>
+            </section>
+            <p class="fine-print">Simplification and key-sentence selection are local heuristics, not AI. Simplification makes limited phrase and vocabulary changes and does not verify meaning.</p>
+          </article>
+        </section>
+
+        <section class="page" id="page-studying" aria-labelledby="studying-title">
+          <div class="page-heading"><p class="eyebrow">STUDYING</p><h1 id="studying-title">Make an idea your own.</h1><p class="lead">Create a study question from your passage, then answer it in your own words.</p></div>
+          <article class="panel workspace-panel">
+            <div class="panel-heading"><div><h2>Study session</h2><p id="study-source" class="muted">Start with a passage from a webpage or add your own.</p></div></div>
+            <label class="field-label" for="study-passage">Passage</label>
+            <textarea id="study-passage" class="large-textarea" placeholder="Paste a passage to study…"></textarea>
+            <div class="button-row"><button id="make-question" class="primary-button">Create a study question</button></div>
+            <div id="study-question-wrap" class="question-card" hidden><p class="eyebrow">YOUR STUDY QUESTION</p><p id="study-question"></p></div>
+            <label class="field-label" for="study-answer">My answer</label>
+            <textarea id="study-answer" class="notes-textarea" placeholder="Write what you understand so far…"></textarea>
+            <div class="action-row"><span id="study-status" class="inline-status" role="status" aria-live="polite"></span><button id="save-study" class="primary-button">Save study notes</button></div>
+            <div class="button-row"><button class="secondary-button" type="button" data-page="highlights">View collected highlights</button></div>
+            <p class="fine-print">The question is a local writing prompt based on your passage, not an AI-generated answer.</p>
+          </article>
+        </section>
+
+        <section class="page" id="page-dictionary" aria-labelledby="dictionary-title">
+          <div class="page-heading"><p class="eyebrow">VOCABULARY SEARCH HAS MOVED</p><h1 id="dictionary-title">Look up words beside your page.</h1><p class="lead">Open the floating launcher on a normal webpage and choose Vocabulary Search. Definitions and language selection now appear directly on the page; saved words are still managed here.</p></div>
+          <article class="panel workspace-panel dictionary-panel" hidden inert>
+            <form id="dictionary-form" class="dictionary-form">
+              <label class="field-label" for="dictionary-language">Word language</label>
+              <select id="dictionary-language" class="dictionary-language-select" aria-label="Word language" aria-describedby="dictionary-source-info">
+                <option value="en">English</option>
+                <option value="ar">Arabic</option>
+                <option value="de">German</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="id">Indonesian</option>
+                <option value="it">Italian</option>
+                <option value="ja">Japanese</option>
+                <option value="nl">Dutch</option>
+                <option value="pt">Portuguese</option>
+                <option value="ru">Russian</option>
+                <option value="zh">Chinese</option>
+              </select>
+              <label class="field-label" for="dictionary-word">One word</label>
+              <div class="button-row"><input id="dictionary-word" class="dictionary-word-input" type="text" autocomplete="off" maxlength="80" placeholder="Select a word on a webpage or type one here"><button id="dictionary-lookup" class="primary-button" type="submit">Look up</button></div>
+            </form>
+            <p id="dictionary-status" class="inline-status" role="status" aria-live="polite">No word selected. Select one word on a webpage or enter a word above.</p>
+            <div id="dictionary-result" class="dictionary-result" aria-live="polite"></div>
+            <p id="dictionary-source-info" class="fine-print"></p>
+            <p class="fine-print">Privacy: when you choose Look up, only the entered word is sent to the selected provider. It receives your IP address and normal request metadata. The extension does not send the webpage or its URL and does not save lookup results. The provider’s own logging and retention rules apply.</p>
+            <p class="fine-print">Wiktionary’s structured definition endpoint is experimental and dictionary coverage varies by language and word. Picture Dictionary is not connected and remains Coming Soon.</p>
+          </article>
+        </section>
+
+        <section class="page" id="page-highlights" aria-labelledby="highlights-title">
+          <div class="page-heading"><p class="eyebrow">STUDYING</p><h1 id="highlights-title">Collected highlights.</h1><p class="lead">Selections you saved from webpages, with their source and collection date.</p></div>
+          <div class="collection-toolbar">
+            <label class="search-wrap"><span class="sr-only">Search highlights</span><input id="highlight-search" type="search" placeholder="Search saved highlights"></label>
+            <button id="export-highlights" class="secondary-button" type="button">Export highlights</button>
+          </div>
+          <p id="highlight-status" class="inline-status" role="status" aria-live="polite"></p>
+          <div id="highlight-list" class="saved-word-list"></div>
+        </section>
+
+        <section class="page" id="page-saved-words" aria-labelledby="words-title">
+          <div class="page-heading"><p class="eyebrow">YOUR COLLECTION</p><h1 id="words-title">Words worth keeping.</h1><p class="lead">Select a word or phrase on a webpage, then choose Vocabulary in the floating toolbar.</p></div>
+          <div class="collection-toolbar">
+            <label class="search-wrap"><span class="sr-only">Search saved words</span><input id="saved-word-search" type="search" placeholder="Search saved words"></label>
+            <button id="export-words" class="secondary-button" type="button">Export words</button>
+          </div>
+          <p id="saved-word-status" class="inline-status" role="status" aria-live="polite"></p>
+          <div id="saved-word-list" class="saved-word-list"></div>
+        </section>
+
+        <section class="page" id="page-help" aria-labelledby="help-title">
+          <div class="page-heading"><p class="eyebrow">HELP & TUTORIALS</p><h1 id="help-title">Get started with Read&Write.</h1><p class="lead">Short steps and accurate notes about what the tools can do today.</p></div>
+          <div class="help-grid">
+            <article class="panel help-card"><p class="eyebrow">ON A WEBPAGE</p><h2>Open the floating launcher</h2><ol><li>Use the extension popup to show the launcher.</li><li>Choose Reading, Writing, Studying, or More Tools.</li><li>Select text before using a selection-based tool.</li><li>Drag the launcher or move it with Alt+arrow keys.</li></ol></article>
+            <article class="panel help-card"><p class="eyebrow">WRITING</p><h2>Review before you reuse</h2><ol><li>Try local Simplify Text or Key Sentences and compare the original.</li><li>Talk & Type may use your browser's speech service.</li><li>Check It covers a limited set of common issues; apply suggestions yourself.</li><li>Use Alt+1, Alt+2, or Alt+3 to choose a visible word suggestion.</li></ol></article>
+            <article class="panel help-card"><p class="eyebrow">LIMITATIONS</p><h2>What is not connected</h2><p class="muted">AI explanations and OCR are not configured. Dictionary lookups support English through Free Dictionary API and listed languages through Wiktionary’s experimental definition endpoint. A lookup sends only the word you request, plus normal network metadata; coverage varies by word. Picture Dictionary is not connected and remains Coming Soon; no definitions or images are invented.</p></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-settings" aria-labelledby="settings-title">
+          <div class="page-heading"><p class="eyebrow">SETTINGS</p><h1 id="settings-title">Make it work for you.</h1><p class="lead">A few preferences for your reading and study sessions.</p></div>
+          <article class="panel settings-panel">
+            <div class="setting-row"><div><h2>Reading speed</h2><p class="muted">Adjust the browser’s read-aloud pace.</p></div><label class="range-wrap"><span id="speed-value">1×</span><input id="speech-speed" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Reading speed"></label></div>
+            <div class="setting-row"><div><h2>Read-aloud voice</h2><p class="muted">Choose one of the voices available in this browser.</p></div><label class="voice-wrap"><span class="sr-only">Read-aloud voice</span><select id="speech-voice" aria-label="Read-aloud voice"><option value="">Default browser voice</option></select></label></div>
+            <div class="setting-row"><div><h2>Reading font</h2><p class="muted">Choose a font available on this device.</p></div><label class="voice-wrap"><span class="sr-only">Reading font</span><select id="access-font" aria-label="Reading font"><option value="system-ui, sans-serif">System default</option><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Georgia, serif">Georgia</option></select></label></div>
+            <div class="setting-row"><div><h2>Text size</h2><p class="muted">Adjust dashboard text size.</p></div><label class="range-wrap"><span id="text-size-value">16px</span><input id="access-text-size" type="range" min="14" max="24" step="1" value="16" aria-label="Dashboard text size"></label></div>
+            <div class="setting-row"><div><h2>Line spacing</h2><p class="muted">Add more space between lines.</p></div><label class="range-wrap"><span id="line-spacing-value">1.6</span><input id="access-line-spacing" type="range" min="1.3" max="2.2" step="0.1" value="1.6" aria-label="Line spacing"></label></div>
+            <div class="setting-row"><div><h2>Letter spacing</h2><p class="muted">Adjust space between letters.</p></div><label class="range-wrap"><span id="letter-spacing-value">0</span><input id="access-letter-spacing" type="range" min="0" max="0.12" step="0.01" value="0" aria-label="Letter spacing"></label></div>
+            <div class="setting-row"><div><h2>Word spacing</h2><p class="muted">Adjust space between words.</p></div><label class="range-wrap"><span id="word-spacing-value">0</span><input id="access-word-spacing" type="range" min="0" max="0.3" step="0.05" value="0" aria-label="Word spacing"></label></div>
+            <div class="setting-row"><div><h2>High contrast</h2><p class="muted">Use darker text and stronger borders.</p></div><label class="contrast-control"><input id="access-contrast" type="checkbox"> On</label></div>
+            <div class="setting-row"><div><h2>Clear local data</h2><p class="muted">Remove this extension’s saved items and preferences from this browser.</p></div><button id="clear-data" class="danger-button">Clear my data</button></div>
+            <p id="settings-status" class="inline-status" role="status" aria-live="polite"></p>
+          </article>
+        </section>
+      </main>
+      <footer class="footer"><span>Read&Write Reimagined</span><span>Tools for reading, writing, and studying at your pace.</span></footer>
+    </div>
+    <dialog id="confirm-clear" class="confirm-dialog">
+      <form method="dialog"><p class="eyebrow">CLEAR LOCAL DATA</p><h2>Remove saved content and preferences?</h2><p>This permanently removes saved words, notes, activity, tool settings, and local preferences from this browser.</p><div class="button-row"><button class="secondary-button" value="cancel">Keep my data</button><button id="confirm-clear-button" class="danger-button" value="clear">Clear data</button></div></form>
+    </dialog>
+    <script src="../scripts/feature-config.js"></script>
+    <script src="../scripts/dictionary-provider.js"></script>
+    <script src="writing-tools.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

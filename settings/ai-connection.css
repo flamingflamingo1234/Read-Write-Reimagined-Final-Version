@@ -1,0 +1,9 @@
+body { margin:0; background:#fcfaff; color:#342d40; font:16px/1.6 system-ui,sans-serif; }
+main { max-width:640px; margin:48px auto; padding:24px; }
+h1 { color:#51436f; line-height:1.2; }
+label { display:block; font-weight:650; margin-top:20px; }
+input { box-sizing:border-box; width:100%; padding:12px; border:1px solid #cfc4de; border-radius:8px; font:inherit; }
+button { padding:12px; margin:8px 8px 0 0; border:1px solid #51436f; border-radius:8px; background:#51436f; color:white; font:inherit; cursor:pointer; }
+button:disabled { opacity:.5; }
+:focus-visible { outline:3px solid #76619e; outline-offset:3px; }
+#status { font-weight:650; }

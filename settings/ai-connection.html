@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connection settings · Read&amp;Write</title>
+  <link rel="stylesheet" href="ai-connection.css">
+</head>
+<body>
+  <main>
+    <h1 id="connection-title">Connection unavailable</h1>
+    <p id="eligibility" hidden>Private, operator-reviewed adult testing only (18+). The operator must verify each tester’s adult eligibility outside this interface before privately issuing an individual token. Self-declared checkboxes are not age verification. Under-18 users must not be given access. Do not publish this test build or its connection credentials.</p>
+    <div id="ai-setup" hidden inert>
+    <p>Connect only to a backend you trust. It receives the text you confirm and forwards it to OpenAI. OpenAI usage is billed to the backend owner.</p>
+    <p>The backend does not save or log your text or results. OpenAI screens inputs and outputs for safety. Its API data policies apply; zero retention is not guaranteed. Your page URL and surrounding content are not included. Your network address and normal connection metadata may be processed by the hosting service. Safety reports send only a random result identifier, never passage or reply text.</p>
+    <form id="connection">
+      <label for="backend">Backend address</label>
+      <input id="backend" type="url" required placeholder="https://your-backend.example" autocomplete="off">
+      <label for="token">Extension connection token</label>
+      <input id="token" type="password" required autocomplete="off" spellcheck="false">
+      <p>Only after independent adult eligibility verification and operator/provider/privacy review, the operator can privately run <code>pnpm --filter @workspace/api-server exec node pair-assistant.mjs --reviewed-adult</code> for each invited adult. Both backend gates must already be approved. Tokens expire after 7 days. Never enter an OpenAI API key here.</p>
+      <p>The token stays in this extension’s private session storage, not in webpages. It is cleared when you quit Chrome. Reconnect after restarting Chrome.</p>
+      <button type="submit">Save connection and allow backend access</button>
+      <button type="button" id="disconnect">Disconnect</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Not connected.</p>
+    <p>Saving a connection sends no text. Return to your webpage’s AI workspace, choose an action, review the exact text, and choose <strong>Send to OpenAI</strong> each time. Responses can be wrong; check important information. Results remain in that page’s workspace until the page is reloaded or closed.</p>
+    </div>
+    <p id="disabled-notice" role="status">AI is disabled in this build. The standard reading and writing tools remain available.</p>
+  </main>
+  <script src="../scripts/feature-config.js"></script>
+  <script src="ai-connection.js"></script>
+</body>
+</html>

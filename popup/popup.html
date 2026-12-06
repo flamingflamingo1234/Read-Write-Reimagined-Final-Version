@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Read&Write</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">rw</span>
+        <div>
+          <p class="eyebrow">YOUR READING COMPANION</p>
+          <h1>Read&Write</h1>
+        </div>
+      </header>
+      <p class="intro">Show a floating launcher on this page, then click it to choose a category.</p>
+      <section class="toolbar-card" aria-label="Floating toolbar">
+        <span class="toolbar-symbol" aria-hidden="true">rw</span>
+        <div class="toolbar-copy"><strong>Floating toolbar</strong><span>Drag it anywhere on the page.</span></div>
+      </section>
+      <button id="toggle-toolbar" class="dashboard-button">Show / hide floating toolbar</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <button id="open-dashboard" class="secondary-button">Open student dashboard</button>
+      <p class="privacy-note">Your saved words and notes stay in this browser.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

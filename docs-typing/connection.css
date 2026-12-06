@@ -1,0 +1,7 @@
+body { margin:0; padding:32px 16px; background:#f5f1fa; color:#342d40; font:15px/1.65 system-ui,sans-serif; }
+main { max-width:640px; margin:auto; padding:28px; background:#fcfaff; border:1px solid #ded6eb; border-radius:18px; }
+h1 { margin-top:0; font-size:24px; color:#51436f; }
+button { margin:5px 8px 5px 0; padding:12px 16px; border:1px solid #ded6eb; border-radius:10px; background:white; color:#51436f; cursor:pointer; font:inherit; }
+#connect { background:#51436f; color:white; }
+button:focus-visible { outline:3px solid #76619e; outline-offset:3px; }
+#status { font-weight:600; }
